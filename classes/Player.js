@@ -9,6 +9,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this.setCollideWorldBounds(true);
     if (this.body) {
       this.body.setCollideWorldBounds(true);
+      this.body.setAllowGravity(false); // Disable gravity
     }
     this.setBounce(0);
     this.setDrag(0);

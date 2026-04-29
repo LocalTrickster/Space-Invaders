@@ -105,8 +105,8 @@ export default class Level1 extends Phaser.Scene {
 
     shieldPositions.forEach((xPos) => {
       const shield = this.shields.create(xPos, this.gameHeight - 120, "cover");
-      shield.setScale(1.8);
-      shield.health = 3;
+      shield.setScale(2.8);
+      shield.health = 6;
       shield.setOrigin(0.5, 0.5);
     });
   }
@@ -137,18 +137,24 @@ export default class Level1 extends Phaser.Scene {
         enemy.direction = 1;
         enemy.row = row;
 
-        // Enemy shoots randomly
-        this.time.addEvent({
-          delay: this.enemyFireRate + Phaser.Math.Between(-300, 300),
-          callback: () => {
-            if (enemy.active) {
-              this.enemyShoot(enemy);
-            }
-          },
-          loop: true,
-        });
+        
       }
     }
+    // One enemy shoots every 2 seconds
+this.time.addEvent({
+  delay: 2000, // 2-second interval between shots
+  callback: () => {
+    const aliveEnemies = this.enemies.getChildren().filter(e => e.active);
+    if (aliveEnemies.length === 0) return;
+
+    // Pick ONE random enemy
+    const shooter = Phaser.Utils.Array.GetRandom(aliveEnemies);
+
+    // Shoot only that enemy
+    this.enemyShoot(shooter);
+  },
+  loop: true,
+});
   }
 
   enemyShoot(enemy) {
@@ -194,7 +200,7 @@ export default class Level1 extends Phaser.Scene {
     if (shield.health <= 0) {
       shield.destroy();
     } else {
-      shield.setAlpha(1 - (1 - shield.health / 3) * 0.5);
+      shield.setAlpha(1 - (1 - shield.health / 5) * 0.6);
     }
   }
 
@@ -208,8 +214,13 @@ export default class Level1 extends Phaser.Scene {
     if (this.playerLives <= 0) {
       this.playerDeath();
     } else {
-      // Respawn player
-      this.player.setPosition(400, 550);
+      
+      // Respawn player properly
+this.player.setPosition(this.gameWidth / 2, this.gameHeight - 50);
+this.player.setVelocity(0, 0);       // Stop any movement
+this.player.setAngularVelocity(0);   // Stop rotation if any
+this.player.body.enable = true;      // Ensure body is active
+this.playerAlive = true;             // Player can act again
     }
   }
 
