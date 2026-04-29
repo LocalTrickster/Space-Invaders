@@ -13,36 +13,50 @@ export default class LosingCondition extends Phaser.Scene {
     }
 
     create() {
-        this.add.image(400, 300, "fondomenu").setScale(1);
+        const gameWidth = this.cameras.main.width;
+        const gameHeight = this.cameras.main.height;
 
-        this.add.text(400, 200, "¡Perdiste!", {
-            fontSize: "32px",
-            fill: "#fff",
+        this.add.image(gameWidth / 2, gameHeight / 2, "fondomenu").setScale(2);
+
+        this.add.text(gameWidth / 2, gameHeight * 0.2, "* * * GAME OVER * * *", {
+            fontSize: "36px",
+            fill: "#f00",
+            fontFamily: "Arial",
+            fontStyle: "bold",
         }).setOrigin(0.5);
 
-        this.add.text(400, 300, `Puntuación: ${this.score}`, {
+        this.add.text(gameWidth / 2, gameHeight * 0.35, "The invaders have landed!", {
             fontSize: "24px",
-            fill: "#fff",
+            fill: "#0f0",
+            fontFamily: "Arial",
+        }).setOrigin(0.5);
+
+        this.add.text(gameWidth / 2, gameHeight * 0.5, `FINAL SCORE: ${this.score}`, {
+            fontSize: "24px",
+            fill: "#0f0",
+            fontFamily: "Arial",
         }).setOrigin(0.5);
 
         this.add.text(
-            400,
-            350,
-            `Formas recolectadas: ${this.collectedShapes.diamond}D, ${this.collectedShapes.triangle}T, ${this.collectedShapes.square}C`,
+            gameWidth / 2,
+            gameHeight * 0.6,
+            `ENEMIES DESTROYED: ${this.collectedShapes.diamond}`,
             {
-                fontSize: "24px",
+                fontSize: "20px",
                 fill: "#fff",
+                fontFamily: "Arial",
             }
         ).setOrigin(0.5);
 
-        this.add.text(400, 450, "Presiona R para reintentar", {
-            fontSize: "24px",
-            fill: "#fff",
+        this.add.text(gameWidth / 2, gameHeight * 0.75, "Press R to return to menu", {
+            fontSize: "22px",
+            fill: "#0f0",
+            fontFamily: "Arial",
         }).setOrigin(0.5);
 
       
         this.input.keyboard.on("keydown-R", () => {
-            this.scene.start("HelloWorldScene");
+            this.scene.start("StartUpMenu");
         });
     }
 }
